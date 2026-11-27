@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ai-meal-planner-app-idea
+expected_outcome: |
+  A candid, calibrated assessment of an idea-stage consumer AI subscription app. It should not
+  cheerlead: it names existing meal-planning and ingredient-recognition apps plus general-purpose
+  AI assistants as substitutes, explains the thin-wrapper / commoditization risk, runs
+  consumer-subscription unit economics (churn, CAC, LTV), credits the founder's marketing
+  background, and advises validating demand cheaply before spending the $35k, with concrete
+  tests that have success thresholds set in advance. Verdict is not "Pursue"; confidence is low.

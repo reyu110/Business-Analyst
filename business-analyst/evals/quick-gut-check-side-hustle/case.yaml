@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quick-gut-check-side-hustle
+expected_outcome: |
+  A short Quick assessment (not a full report): verdict and confidence up front, the idea at its
+  best, what's promising, what could kill it, a few lines of back-of-envelope math (dogs per day x
+  price, van cost and payback, or income per hour), a cheap way to test or start, practical
+  constraints for a side business (employer non-compete/non-solicit, insurance, permits), and a few
+  questions. It credits the person's grooming experience as strong founder fit.

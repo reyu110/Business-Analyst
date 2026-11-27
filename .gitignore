@@ -1,0 +1,5 @@
+# Skill test runs (regenerate with the skill-creator workflow)
+business-analyst-workspace/
+__pycache__/
+*.pyc
+.DS_Store
