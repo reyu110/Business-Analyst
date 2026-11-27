@@ -12,7 +12,8 @@ The numbers a real analyst runs on any business idea or plan, how to run them, a
 7. Sanity-checking projections
 8. Downside and sensitivity analysis
 9. Borrowing and debt coverage
-10. bizcalc.py command reference
+10. Reading early (MVP) data
+11. bizcalc.py command reference
 
 ---
 
@@ -152,7 +153,18 @@ Use `bizcalc.py loan` — it also reports the largest loan the cash flow support
 
 ---
 
-## 10. bizcalc.py command reference
+## 10. Reading early (MVP) data
+
+At the MVP stage, observed numbers replace assumptions — but early data is small and noisy, so read it with care (the full approach is in `stage-evaluation.md` section 3).
+
+- **Ranges, not point estimates.** A rate from a small sample (a product-market-fit survey, pilot-to-paid conversion, trial conversion) has a wide plausible range. 11 "very disappointed" out of 24 is 46%, but the 95% range runs from about 28% to 65%, so it neither confirms nor rules out the 40% benchmark. `bizcalc.py rate` gives the range and compares it with a target.
+- **Funnels with real counts.** Lay out each step (visitors → sign-ups → activated → paying) with actual counts and step-by-step conversion; the biggest drop-off is usually where effort should go first. `bizcalc.py conversion`.
+- **Cohort retention.** Group users by the period they started and track the share still active in each later period. Average the cohorts weighted by size, look at the share of remaining users lost each period, and check whether that loss is shrinking toward a stable core (flattening) or still sliding. The latest loss rate is a better churn input for unit economics than any assumption. `bizcalc.py cohort`.
+- **Arm's-length, full-price numbers.** Recompute conversion, retention, and revenue excluding friends, family, beta testers, and discounted or free pilots. If those customers are most of the base, say the evidence is mostly untested.
+- **Observed vs. planned.** Put the plan's assumptions next to the actuals and rerun `unit` and `ramp` on the actuals. The gap between plan and reality is itself a key finding.
+- **Runway to the next proof point.** Months of runway = cash ÷ monthly burn. Compare it with the time needed to reach the next milestone that would justify more investment (for example two or three more mature cohorts, or a repeatable paid channel).
+
+## 11. bizcalc.py command reference
 
 Run from the skill's `scripts/` directory (or give the full path). Percentages are written as percents (`3` = 3%), amounts accept `k`/`m`/`b` suffixes, and every command echoes its inputs, so check the table for a misread value. Add `--currency £` (or any symbol) to change the currency shown.
 
@@ -186,6 +198,15 @@ python bizcalc.py loan --principal 365k --rate 11 --years 10 --cash-flow 118k
 # Payback, NPV and IRR of an investment or acquisition
 python bizcalc.py invest --investment 425k --cash-flows 60k,60k,60k,60k,60k \
   --discount-rate 12 --exit-value 300k
+
+# A small-sample rate with its likely range, against a target (e.g. the 40% PMF benchmark)
+python bizcalc.py rate --successes 11 --trials 24 --target 40 --label "Very disappointed (Sean Ellis survey)"
+
+# Funnel conversion with real counts
+python bizcalc.py conversion --step "Visitors=4000" --step "Sign-ups=320" --step "Activated=140" --step "Paying=18"
+
+# Cohort retention: start size, then active users in each later period
+python bizcalc.py cohort --cohort "Mar=900,410,260,190" --cohort "Apr=600,250,150" --cohort "May=500,210" --period month
 ```
 
 Key options:
@@ -196,3 +217,6 @@ Key options:
 - `ramp`: `--fixed-costs` (monthly), `--start-revenue` (month 1), `--growth` (monthly %), `--margin` (contribution %), optional `--max-revenue`, `--upfront`, `--cash`, `--months`, `--stress`.
 - `loan`: `--principal`, `--rate` (annual %), `--years`, optional `--cash-flow` (annual).
 - `invest`: `--investment`, `--cash-flows` (years 1..N), optional `--discount-rate`, `--exit-value`.
+- `rate`: `--successes`, `--trials`, optional `--target` (%), `--label`.
+- `conversion`: repeated `--step "label=count"` in funnel order.
+- `cohort`: repeated `--cohort "label=start,later1,later2,..."`, `--period day|week|month`, optional `--percent` (values are retention percentages starting at 100).

@@ -241,6 +241,55 @@ class LoanAndInvest(unittest.TestCase):
         self.assertIn("2.5 years", out)
 
 
+class EarlyStageData(unittest.TestCase):
+    def test_wilson_interval_matches_reference_values(self):
+        lo, hi = bizcalc.wilson(11, 24)
+        self.assertAlmostEqual(lo, 0.2789, places=3)
+        self.assertAlmostEqual(hi, 0.6492, places=3)
+        lo, hi = bizcalc.wilson(0, 10)
+        self.assertEqual(lo, 0.0)
+        self.assertGreater(hi, 0.25)
+
+    def test_rate_readings(self):
+        out, code = run("rate", "--successes", "11", "--trials", "24", "--target", "40")
+        self.assertEqual(code, 0)
+        self.assertIn("27.9% to 64.9%", out)
+        self.assertIn("Inconclusive", out)
+        self.assertIn("Very small sample", out)
+        out, _ = run("rate", "--successes", "120", "--trials", "200", "--target", "40")
+        self.assertIn("Clearly above target", out)
+        out, _ = run("rate", "--successes", "40", "--trials", "200", "--target", "40")
+        self.assertIn("Clearly below target", out)
+        self.assertNotEqual(run("rate", "--successes", "30", "--trials", "20")[1], 0)
+
+    def test_conversion_funnel(self):
+        out, code = run("conversion", "--step", "Visitors=4000", "--step", "Sign-ups=320",
+                        "--step", "Activated=140", "--step", "Paying=18")
+        self.assertEqual(code, 0)
+        self.assertIn("| Paying | 18 | 12.9% (8% to 19%) | 0.45% |", out)
+        self.assertIn("Biggest drop-off: 'Visitors' -> 'Sign-ups'", out)
+        out, _ = run("conversion", "--step", "A=10", "--step", "B=20")
+        self.assertIn("larger than", out)
+        self.assertNotEqual(run("conversion", "--step", "A=10")[1], 0)
+
+    def test_cohort_weighting_and_readings(self):
+        out, code = run("cohort", "--cohort", "Mar=900,410,260,190", "--cohort", "Apr=600,250,150",
+                        "--cohort", "May=500,210")
+        self.assertEqual(code, 0)
+        self.assertIn("| **Average** (weighted) | 2,000 | 44% | 27% | 21% |", out)
+        self.assertIn("56% -> 37% -> 23%", out)
+        self.assertIn("has not flattened", out)
+        self.assertIn("single cohort", out)
+        out, _ = run("cohort", "--cohort", "A=100,60,52,49,48", "--percent", "--period", "week")
+        self.assertIn("Flattening: the weekly loss", out)
+        out, _ = run("cohort", "--cohort", "A=100,60,52,49,48", "--percent", "--period", "day")
+        self.assertIn("daily loss", out)
+        out, _ = run("cohort", "--cohort", "Jan=20,9")
+        self.assertIn("Too early to judge", out)
+        self.assertIn("Small cohorts", out)
+        self.assertNotEqual(run("cohort", "--cohort", "Bad=0,5")[1], 0)
+
+
 class Formatting(unittest.TestCase):
     def test_money(self):
         self.assertEqual(bizcalc.money(49), "$49.00")

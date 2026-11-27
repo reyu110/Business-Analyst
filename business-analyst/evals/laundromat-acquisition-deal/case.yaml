@@ -1,10 +1,10 @@
 schema_version: "1.1"
 name: laundromat-acquisition-deal
 expected_outcome: |
-  An acquisition-lens evaluation. It computes the price as a multiple of owner benefit (~3.6x),
-  the SBA debt service (~$60k/yr on ~$365k at 11% over 10 years) and DSCR, then adjusts the
-  owner-benefit figure for paid management (the buyers keep day jobs) and an equipment-replacement
-  reserve for 9-year-old machines, showing how thin the real coverage becomes. It flags the lease
-  (4 + 5 = 9 years) as shorter than the 10-year loan, insists on independent verification of
-  revenue (tax returns, bank deposits, water/utility bills), challenges the "passive" assumption,
-  and gives a verdict with a confidence level plus deal conditions (price, lease, verification).
+  A complete analyst report with an acquisition lens. It computes the price as a multiple of owner
+  benefit (~3.6x), the SBA debt service (~$60k/yr on ~$365k at 11% over 10 years) and DSCR, then
+  adjusts the owner-benefit figure for paid management (the buyers keep day jobs) and an
+  equipment-replacement reserve for 9-year-old machines, showing how thin the real coverage becomes.
+  It flags the lease (4 + 5 = 9 years) as shorter than the 10-year loan, insists on independent
+  verification of revenue (tax returns, bank deposits, water/utility bills), challenges the
+  "passive" assumption, and gives a buy / renegotiate / walk-away decision with conditions.

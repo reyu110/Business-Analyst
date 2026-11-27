@@ -1,13 +1,14 @@
 schema_version: "1.1"
 name: saas-business-plan-with-flaws
 expected_outcome: |
-  A full, investor-style evaluation of a field-service SaaS plan that contains planted flaws.
-  It should catch: real competitors (Jobber, Housecall Pro and others) contradicting "no direct
-  competitors"; top-down "1% of $600B" market sizing; an unrealistic 0.5% monthly churn for tiny
-  businesses; a $50 CAC and $2k/month marketing budget that cannot produce the projected growth;
-  Year 1 profit computed from end-of-year ARR instead of revenue earned; no founder salaries and a
-  3-person team serving 20,000 customers. It should credit the founder's family plumbing business
-  as real industry access, give a verdict that is not "Pursue", and advise fixing the plan and
-  validating before raising the $150k.
+  A complete, investor-style analyst report on a planning-stage field-service SaaS plan with
+  planted flaws. It should catch: real competitors (Jobber, Housecall Pro and others) contradicting
+  "no direct competitors"; top-down "1% of $600B" market sizing; an unrealistic 0.5% monthly churn
+  for tiny businesses; a $50 CAC and $2k/month marketing budget that cannot produce the projected
+  growth; Year 1 profit computed from end-of-year ARR instead of revenue earned; no founder
+  salaries and a 3-person team serving 20,000 customers. It rates the plan's assumptions in an
+  assumption register, credits the founder's family plumbing business as real industry access,
+  answers "build and raise now?" with a critique of the $90k MVP budget, gives a verdict that is
+  not "Pursue", and advises fixing the plan and validating before raising the $150k.
 context:
   scaffold_script: place-files.sh

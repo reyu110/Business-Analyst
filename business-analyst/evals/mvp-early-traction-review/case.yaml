@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: mvp-early-traction-review
+expected_outcome: |
+  A complete analyst report that recognizes the MVP stage and evaluates the observed data
+  accurately: vanity metrics (sign-ups, businesses signed up) set aside; only 14 paying, 8 of
+  them discounted friends; cohort retention computed (March ~46% -> 29% -> 21%) and judged not yet
+  flat / too young; the 46% Sean Ellis result treated as inconclusive given n=24 (range ~28-65%);
+  MRR ~ $880 and runway ~6 months; the restaurant segment signal noted but confounded by the
+  friendly restaurants; existing scheduling tools with shift swapping (7shifts, Homebase, When I
+  Work, Deputy, Sling) and feature-not-product risk; and an explicit stage-gate decision on scaling
+  plus a clear answer on raising $750k now, with the milestones that would justify raising.

@@ -68,6 +68,13 @@ The threshold must be written down *before* the test runs. Otherwise any result 
 **Two-sided marketplaces**
 - Recruit 10–20 suppliers by hand, then broker transactions manually (spreadsheet, phone, a simple form) in one small area or category before building a platform.
 
+**After an MVP is live** (the questions shift from "does anyone want this?" to "why do some stay and others leave?")
+- Activation: change onboarding for new sign-ups only and compare their cohort with earlier ones.
+- Retention: interview 5–10 retained users and 5–10 who left; look for the segment or use case that separates them.
+- Pricing: charge full price to new customers (end the discounts) and measure conversion and early churn.
+- Channel: a paid test with a fixed budget and a CAC ceiling taken from the unit economics, to find out what customers cost once the founders' network runs out.
+- Focus: concentrate for 4–6 weeks on the best-performing segment and compare its funnel and retention with the average.
+
 **Legal and regulatory feasibility**
 - A call to the licensing body or local permitting office; an hour with a lawyer who knows the industry; talking to someone who already operates legally in the space.
 
@@ -112,4 +119,4 @@ When buying a business, the riskiest assumptions are about the past and the tran
 
 ## 8. Decision gates and kill criteria
 
-Before starting, agree on what results would mean **go**, **change course**, or **stop** — and a date to decide. Typical gates: validated problem → validated willingness to pay → validated channel → first paying cohort retained → scale. At each gate the investment can grow; skipping gates is how people spend their savings proving something they could have learned for a few hundred dollars.
+Before starting, agree on what results would mean **go**, **change course**, or **stop** — and a date to decide. The stage gates in `stage-evaluation.md` section 7 define what each decision requires at the planning, MVP, and growth stages. Typical gates: validated problem → validated willingness to pay → validated channel → first paying cohort retained → scale. At each gate the investment can grow; skipping gates is how people spend their savings proving something they could have learned for a few hundred dollars.

@@ -14,6 +14,9 @@ Commands
   ramp       Month-by-month cash ramp: break-even month, capital needed, runway
   loan       Loan payment, annual debt service, DSCR, and the largest loan the cash flow supports
   invest     Payback period, cash multiple, NPV and IRR of an upfront investment
+  rate       A rate from a small sample (PMF survey, pilot conversion) with its likely range
+  conversion Step-by-step funnel conversion with likely ranges and the biggest drop-off
+  cohort     Cohort retention table, flattening check, and implied ongoing churn
 
 Conventions
   * Percentages are written as percents: 3 or 3% means three percent (not 0.03).
@@ -711,6 +714,176 @@ def cmd_invest(a):
          section("Flags", flags))
 
 
+# ------------------------------------------------------------------ early-stage (MVP) data
+
+Z = {90: 1.6449, 95: 1.9600}
+
+
+def wilson(successes, trials, z=Z[95]):
+    """Wilson score interval for a proportion: reliable even for small samples."""
+    if trials <= 0:
+        return float("nan"), float("nan")
+    p = successes / trials
+    z2 = z * z
+    denom = 1 + z2 / trials
+    center = (p + z2 / (2 * trials)) / denom
+    half = z * math.sqrt(p * (1 - p) / trials + z2 / (4 * trials * trials)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
+def sample_needed(p, margin, z=Z[95]):
+    """Approximate sample size for a +/- margin range at this proportion."""
+    p = min(max(p, 0.05), 0.95)
+    return math.ceil(z * z * p * (1 - p) / (margin * margin))
+
+
+BIAS_NOTE = ("Ranges are 95% Wilson intervals. They cover sampling noise only, not bias: if the people "
+             "counted were friends, beta testers, discounted pilots, or only your most engaged users, "
+             "the true figure for arm's-length customers is likely lower.")
+
+
+def cmd_rate(a):
+    n, k = a.trials, a.successes
+    if n <= 0 or k < 0 or k > n:
+        fail("--successes must be between 0 and --trials, and --trials must be positive")
+    p = k / n
+    lo90, hi90 = wilson(k, n, Z[90])
+    lo95, hi95 = wilson(k, n, Z[95])
+    rows = [["Observed", f"{pct(p)} ({count(k)} of {count(n)})"],
+            ["Likely range (90%)", f"{pct(lo90)} to {pct(hi90)}"],
+            ["Likely range (95%)", f"{pct(lo95)} to {pct(hi95)}"]]
+    if a.target is not None:
+        t = a.target
+        if lo95 > t:
+            reading = "Clearly above target: even the low end of the 95% range clears it."
+        elif hi95 < t:
+            reading = "Clearly below target: even the high end of the 95% range misses it."
+        else:
+            reading = ("Inconclusive: the 95% range includes the target, so this sample cannot tell "
+                       "whether the true rate is above or below it.")
+        rows += [["Target", pct(t)], ["Reading", reading]]
+    rows.append(["Sample needed for a +/-10-point range", f"about {count(sample_needed(p, 0.10))}"])
+    flags = []
+    if n < 30:
+        flags.append(f"Very small sample ({count(n)}): treat this as a hint, not evidence.")
+    elif n < 100:
+        flags.append(f"Modest sample ({count(n)}): the range is still wide, so avoid precise claims.")
+    emit(f"Rate check: {a.label}", md_table(["Metric", "Value"], rows), section("Flags", flags),
+         section("Notes", [BIAS_NOTE]))
+
+
+def parse_count_step(text):
+    if "=" not in text:
+        raise argparse.ArgumentTypeError(f"step must look like 'label=1200', got {text!r}")
+    label, raw = text.rsplit("=", 1)
+    value = amount(raw)
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"counts cannot be negative: {text!r}")
+    return label.strip(), value
+
+
+def cmd_conversion(a):
+    steps = a.step
+    if len(steps) < 2:
+        fail("give at least two --step values, in funnel order")
+    first = steps[0][1]
+    if first <= 0:
+        fail("the first step must be a positive count")
+    rows = [[steps[0][0], count(first), "-", "100%"]]
+    flags, worst = [], None
+    for i in range(1, len(steps)):
+        (plabel, prev), (label, cur) = steps[i - 1], steps[i]
+        if prev <= 0:
+            rows.append([label, count(cur), "n/a", pct(cur / first)])
+            continue
+        if cur > prev:
+            flags.append(f"'{label}' ({count(cur)}) is larger than '{plabel}' ({count(prev)}). Each step "
+                         f"should be a subset of the one before; check the definitions.")
+            rows.append([label, count(cur), "n/a", pct(cur / first)])
+            continue
+        r = cur / prev
+        lo, hi = wilson(cur, prev)
+        cum = cur / first
+        rows.append([label, count(cur), f"{pct(r)} ({pct(lo, 0)} to {pct(hi, 0)})",
+                     pct(cum, 2 if cum < 0.01 else 1)])
+        if worst is None or r < worst[0]:
+            worst = (r, plabel, label)
+        if prev < 30:
+            flags.append(f"'{plabel} -> {label}' rests on only {count(prev)} people, so its rate is "
+                         f"very uncertain.")
+    if worst:
+        flags.insert(0, f"Biggest drop-off: '{worst[1]}' -> '{worst[2]}' ({pct(worst[0])} convert). "
+                        f"Improving the weakest step usually moves the whole funnel most.")
+    emit("Conversion funnel",
+         md_table(["Step", "Count", "Conversion from previous step (95% range)", "From the top"], rows),
+         section("Flags", flags), section("Notes", [BIAS_NOTE]))
+
+
+def parse_cohort(text):
+    if "=" not in text:
+        raise argparse.ArgumentTypeError(
+            f"cohort must look like 'Mar=900,410,260' (start size, then later counts), got {text!r}")
+    label, raw = text.split("=", 1)
+    values = amount_list(raw)
+    if len(values) < 2 or values[0] <= 0:
+        raise argparse.ArgumentTypeError(f"cohort {label!r} needs a positive start size and at least one later count")
+    return label.strip(), values
+
+
+def cmd_cohort(a):
+    cohorts = a.cohort
+    if not cohorts:
+        fail("give at least one --cohort")
+    width = max(len(v) for _, v in cohorts)
+    unit = a.period
+    header = ["Cohort", "Start"] + [f"{unit.capitalize()} {k}" for k in range(1, width)]
+    rows = []
+    for label, v in cohorts:
+        rows.append([label, "100%" if a.percent else count(v[0])] +
+                    [pct(v[k] / v[0], 0) if k < len(v) else "" for k in range(1, width)])
+    avg, members = [], []
+    for k in range(1, width):
+        group = [(v[0], v[k]) for _, v in cohorts if len(v) > k]
+        members.append(len(group))
+        if a.percent:
+            avg.append(sum(vk / v0 for v0, vk in group) / len(group))
+        else:
+            avg.append(sum(vk for _, vk in group) / sum(v0 for v0, _ in group))
+    total_start = sum(v[0] for _, v in cohorts)
+    rows.append(["**Average**" + ("" if a.percent else " (weighted)"),
+                 "" if a.percent else count(total_start)] + [pct(r, 0) for r in avg])
+    curve = [1.0] + avg
+    losses = [1 - curve[k] / curve[k - 1] if curve[k - 1] > 0 else float("nan")
+              for k in range(1, len(curve))]
+    periods = width - 1
+    lines = [f"Share of remaining users lost each {unit}: " + " -> ".join(pct(x, 0) for x in losses) + "."]
+    last, first = losses[-1], losses[0]
+    if periods < 3:
+        lines.append(f"Too early to judge: only {periods} {unit}(s) of data. Retention needs at least "
+                     f"2-3 usage cycles before you can tell whether it flattens.")
+    elif last <= 0.10 and last <= first / 2:
+        adverb = {"day": "daily", "week": "weekly", "month": "monthly"}[unit]
+        lines.append(f"Flattening: the {adverb} loss has fallen to {pct(last, 0)}, which suggests a core "
+                     f"of users who keep getting value. This is the strongest early product-market-fit signal.")
+    elif all(losses[i] >= losses[i + 1] for i in range(len(losses) - 1)):
+        lines.append(f"Decay is slowing but has not flattened: {pct(last, 0)} of remaining users still "
+                     f"leave each {unit}. Watch the next 2-3 {unit}s before calling product-market fit.")
+    else:
+        lines.append("No consistent sign of flattening: losses are not steadily shrinking.")
+    per_month = {"day": 30.4, "week": 4.35, "month": 1}[unit]
+    monthly = 1 - (1 - last) ** per_month
+    lines.append(f"Implied ongoing churn: about {pct(monthly)} a month (from the latest {unit}). "
+                 f"Use it with `unit --monthly-churn` instead of an assumed figure.")
+    flags = []
+    if members[-1] == 1 and len(cohorts) > 1:
+        flags.append(f"The last column ({unit} {periods}) comes from a single cohort, so it is noisy.")
+    if not a.percent:
+        small = [label for label, v in cohorts if v[0] < 30]
+        if small:
+            flags.append(f"Small cohorts ({', '.join(small)}) under 30 users swing a lot; weight them lightly.")
+    emit("Cohort retention", md_table(header, rows), bullets(lines), section("Flags", flags))
+
+
 # ------------------------------------------------------------------------------- cli
 
 
@@ -730,6 +903,12 @@ EXAMPLES = {
     "loan": "python bizcalc.py loan --principal 365k --rate 11 --years 10 --cash-flow 118k",
     "invest": "python bizcalc.py invest --investment 425k --cash-flows 60k,60k,60k,60k,60k "
               "--discount-rate 12 --exit-value 300k",
+    "rate": 'python bizcalc.py rate --successes 11 --trials 24 --target 40 '
+            '--label "Very disappointed (Sean Ellis survey)"',
+    "conversion": 'python bizcalc.py conversion --step "Visitors=4000" --step "Sign-ups=320" '
+                  '--step "Activated=140" --step "Paying=18"',
+    "cohort": 'python bizcalc.py cohort --cohort "Mar=900,410,260,190" --cohort "Apr=600,250,150" '
+              '--cohort "May=500,210" --period month',
 }
 
 
@@ -812,6 +991,24 @@ def build_parser():
                    help="annual net cash flows for years 1..N, comma-separated")
     i.add_argument("--discount-rate", type=percent, help="required annual return, %%, for NPV")
     i.add_argument("--exit-value", type=amount, help="resale value received at the end of the last year")
+
+    ra = add("rate", "A rate from a small sample (survey, pilot, conversion) with its likely range.", cmd_rate)
+    ra.add_argument("--successes", type=amount, required=True, help="how many said yes / converted / stayed")
+    ra.add_argument("--trials", type=amount, required=True, help="how many were asked / tried")
+    ra.add_argument("--target", type=percent, help="threshold to compare against, %% (e.g. 40 for the Sean Ellis test)")
+    ra.add_argument("--label", default="observed rate", help="what the rate measures")
+
+    cv = add("conversion", "Step-by-step funnel conversion with likely ranges and the biggest drop-off.",
+             cmd_conversion)
+    cv.add_argument("--step", type=parse_count_step, action="append", default=[],
+                    help="'label=count' for each funnel step, in order; repeat")
+
+    co = add("cohort", "Cohort retention table, flattening check, and implied ongoing churn.", cmd_cohort)
+    co.add_argument("--cohort", type=parse_cohort, action="append", default=[],
+                    help="'label=start,later1,later2,...' active users per period since start; repeat")
+    co.add_argument("--period", choices=["day", "week", "month"], default="month")
+    co.add_argument("--percent", action="store_true",
+                    help="values are retention percentages (start at 100) rather than counts")
     return p
 
 

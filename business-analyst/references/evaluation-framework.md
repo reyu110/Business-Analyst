@@ -25,7 +25,8 @@ Each dimension gets a score from 1 to 5:
 
 Scoring rules that keep the scorecard honest:
 
-- **Score what is true now, not what could be true if everything goes right.** Potential belongs in "How to make it stronger". A brilliant-sounding idea with no evidence of demand is a 3 on demand, not a 5.
+- **Score what is true now, not what could be true if everything goes right.** Potential belongs in the recommendations. A brilliant-sounding idea with no evidence of demand is a 3 on demand, not a 5.
+- **Score against the evidence the stage can have.** Before launch, judge plausibility, the quality of the reasoning, and the discovery work done; don't penalize the absence of traction a plan can't have yet. After an MVP launches, judge the observed data, read carefully (sample sizes, cohort age, friendly or discounted customers). `stage-evaluation.md` sections 5–6 show what each dimension is scored on at each stage and define the tenth, stage-specific dimension (*Plan quality & validation readiness*, *Traction & product-market fit*, or *Track record & quality of earnings*).
 - **A 5 needs evidence beyond the founder's belief.** Evidence can come from the person's own traction (sales, pre-orders, retention) or from the market (competitors with real revenue prove a category's demand exists — though not that customers will choose *this* business).
 - **Missing information is not bad information.** If you know nothing about the founder's background, score Founder fit a 3, say it's unknown, and ask. Don't penalize what wasn't said as if it were a weakness.
 - **Every score needs a "why" that names the specific evidence, assumption, or number behind it.** "Strong market" is not a why. "~9,000 independent clinics in the three target states × ~$2,400/yr ≈ $22M serviceable market (clinic count from the state licensing registry)" is — a hypothetical example, but the shape is what matters: a count, a price, a source, a result.
@@ -57,6 +58,8 @@ The dimensions answer three questions:
 - **Desirability** — do customers badly want this? (1, 2)
 - **Viability** — can it make enough money? (3, 5, 8)
 - **Feasibility** — can *this* founder build, sell, and defend it? (4, 6, 7, 9)
+
+The anchors below describe the general case. A tenth, stage-specific dimension, and notes on how each dimension's evidence changes between planning, MVP, and established businesses, are in `stage-evaluation.md` sections 5–6.
 
 ### 1. Problem & demand
 *Is there a specific customer with a painful, frequent, or expensive problem — and evidence they will pay to solve it?*
@@ -211,10 +214,11 @@ Do not average the scores. Businesses fail at their weakest critical link, so a 
 
 1. **Deal-breakers first.** Any dimension at 1 that can't realistically be fixed → **Don't pursue**, or **Rethink / pivot** if a nearby version avoids the problem (name that version).
 2. **The three most common killers.** Weakness in *problem & demand*, *unit economics*, or *go-to-market* sinks far more businesses than weakness elsewhere. If any of these scores 2, the verdict is at best **Rethink / pivot** or **Validate before investing**, however attractive the rest looks.
-3. **Evidence check.** If demand or the core economics rest on untested assumptions (ladder rungs 1–3), the verdict is normally **Validate before investing** — use the tone of the write-up to say whether it's a strong candidate worth testing quickly or a long shot.
-4. **Fixable issues.** Decent evidence with specific, fixable problems (pricing, channel, cost structure, scope, target customer) → **Pursue with changes**.
-5. **Pursue** only when demand is evidenced at rung 5 or above, unit economics are credible, and remaining risks are ordinary execution risks.
+3. **Evidence check.** If demand or the core economics rest on untested assumptions (ladder rungs 1–3) — always the case for a bare idea, and the case for an MVP whose data is too thin, too young, or too contaminated by friendly and discounted customers to read — the verdict is normally **Validate before investing**. Use the tone of the write-up to say whether it's a strong candidate worth testing quickly or a long shot.
+4. **Fixable issues.** Decent evidence with specific, fixable problems (pricing, channel, cost structure, scope, target customer, activation, deal terms) → **Pursue with changes**.
+5. **Pursue** only when the evidence fits the stage: at planning, demand evidenced at rung 5 or above (pre-orders, deposits, signed letters of intent) and credible unit economics; at MVP, clean data showing retention flattening in a clear segment, adequate product-market-fit evidence, full-price customers, and a repeatable channel; for an established business, verified financials. Remaining risks should be ordinary execution risks.
 6. **Fit to the person.** An otherwise sound idea that requires capital, skills, time, or risk this person can't bear may be **Pursue with changes** (start smaller, partner, de-risk) or **Rethink** *for them*. Say so explicitly.
+7. **Translate the verdict into the stage-gate decision** — build, scale, iterate, pivot, stop, buy, renegotiate, or walk away — using `stage-evaluation.md` section 7, and state its conditions.
 
 ## 5. Confidence levels
 
@@ -224,4 +228,4 @@ Do not average the scores. Businesses fail at their weakest critical link, so a 
 | Medium | A reasoned plan with numbers and some customer evidence (interviews, a few sales, a pilot) |
 | Low | Idea stage, mostly assumptions — the verdict could move substantially with new information |
 
-Always say what would raise confidence (usually: the results of the validation plan).
+The stage caps what's possible: before launch, confidence rarely exceeds Medium; at the MVP stage it depends on sample sizes, cohort maturity, and how much of the data comes from arm's-length, full-price customers. Always say what would raise confidence (usually: the results of the validation plan, or more mature data).
