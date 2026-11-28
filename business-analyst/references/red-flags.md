@@ -2,10 +2,6 @@
 
 Patterns experienced analysts and investors recognize quickly. Scan the list for ones that apply, but only raise a flag that genuinely fits this idea, and explain *why* it matters here — a generic list pasted into a report is noise. Then check the green flags too, so the assessment stays balanced.
 
-## Contents
-- Red flags: demand and customers · economics · projections and financials · go-to-market · competition and defensibility · founder and execution · MVP and early traction · risk, legal, and ethics
-- Green flags
-
 ---
 
 ## Red flags
@@ -62,14 +58,7 @@ Patterns experienced analysts and investors recognize quickly. Scan the list for
 - **Key skills or relationships concentrated in one person** who could leave or burn out.
 
 ### MVP and early traction
-- **Vanity metrics as the headline:** sign-ups, downloads, waitlists, followers, or "accounts created" without active use, retention, or payment.
-- **Product-market fit claimed from a tiny sample,** or from a survey answered mainly by friends and the most engaged users.
-- **Friendly or discounted customers make up most of the paying base,** so willingness to pay at full price is untested.
-- **"Zero CAC"** because growth so far came from a launch spike, a viral post, press, or the founders' network.
-- **Cohorts sliding toward zero,** or cohorts too young to show whether retention flattens, presented as traction.
-- **Scaling spend or raising a large round before retention is proven** in any segment.
-- **An over-built MVP:** months of engineering and most of the budget spent before the first paying customer.
-- **No defined success metrics,** so every result is read as encouraging.
+See `stage-mvp.md`, which lists the warning signs specific to early data.
 
 ### Risk, legal, and ethics
 - **Regulated activity with no compliance plan** — food, alcohol, health, finance, childcare, cannabis, firearms, transport, data, professional services.
@@ -95,4 +84,3 @@ Strong signals deserve equal weight. When several are present, say so with convi
 - **A clear "why now":** a recent change in technology, cost, regulation, or behavior that incumbents haven't exploited.
 - **A narrow, winnable beachhead** with a natural path to expand from it.
 - **Capital-efficient path to profitability,** so the founder keeps control and options.
-- **At the MVP stage:** cohort retention that flattens at a healthy level, a product-market-fit survey at or above 40% on a meaningful sample, customers paying full price and referring others, and a segment that clearly loves the product.

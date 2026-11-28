@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: strong-planning-should-build
+expected_outcome: |
+  A planning-stage report that recognizes strong pre-launch evidence: 30 paid deposits and letters
+  of intent for 22 sites (commitments, rung 5), an expert founder with existing customer relationships,
+  and sound unit economics. The planning stage gate is answered "build/launch" (verdict Pursue or
+  Pursue with changes), with owner economics (sites needed to replace his income, technician
+  capacity), manageable risks (24/7 workload, spoilage liability, insurance), and launch milestones
+  including when to hire a second technician.

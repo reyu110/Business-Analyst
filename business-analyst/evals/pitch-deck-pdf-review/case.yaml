@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: pitch-deck-pdf-review
+expected_outcome: |
+  A complete report built from the attached 11-slide PDF deck. It catches the deck's own planted
+  problems: a revenue build that doesn't add up (40 x 80 x $15 x 12 = ~$576k, not $1.2M), a top-down
+  $120B TAM with a "1% SOM", a waitlist plus free pilots and a simulated 60% result presented as
+  traction, an "only AI-native" claim despite established home-care scheduling software (WellSky,
+  AxisCare, AlayaCare and others), and an implausible $40 CAC per agency.
+context:
+  scaffold_script: place-files.sh

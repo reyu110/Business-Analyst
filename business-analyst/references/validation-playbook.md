@@ -2,16 +2,6 @@
 
 How to turn "I don't know if this will work" into a short list of cheap experiments that answer the question before real money is spent. The goal is to climb the evidence ladder (see `evaluation-framework.md`) as cheaply and quickly as possible.
 
-## Contents
-1. Find the riskiest assumptions
-2. Write experiments that can actually fail
-3. Experiment menu by assumption type
-4. Customer interviews that produce truth
-5. Setting success thresholds from the numbers
-6. Physical, local, and high-capital businesses
-7. Acquisitions: due diligence as validation
-8. Decision gates and kill criteria
-
 ---
 
 ## 1. Find the riskiest assumptions
@@ -68,12 +58,7 @@ The threshold must be written down *before* the test runs. Otherwise any result 
 **Two-sided marketplaces**
 - Recruit 10–20 suppliers by hand, then broker transactions manually (spreadsheet, phone, a simple form) in one small area or category before building a platform.
 
-**After an MVP is live** (the questions shift from "does anyone want this?" to "why do some stay and others leave?")
-- Activation: change onboarding for new sign-ups only and compare their cohort with earlier ones.
-- Retention: interview 5–10 retained users and 5–10 who left; look for the segment or use case that separates them.
-- Pricing: charge full price to new customers (end the discounts) and measure conversion and early churn.
-- Channel: a paid test with a fixed budget and a CAC ceiling taken from the unit economics, to find out what customers cost once the founders' network runs out.
-- Focus: concentrate for 4–6 weeks on the best-performing segment and compare its funnel and retention with the average.
+**After an MVP is live:** see the experiments in `stage-mvp.md`.
 
 **Legal and regulatory feasibility**
 - A call to the licensing body or local permitting office; an hour with a lawyer who knows the industry; talking to someone who already operates legally in the space.
@@ -106,17 +91,6 @@ Test the concept before signing a lease, taking a loan, or buying equipment:
 - **Industry experience:** working in a similar business for a few months is often the cheapest validation of all — it reveals the real economics and daily reality.
 - **Hardware:** prototype, pre-sell (including crowdfunding), and get factory quotes at realistic volumes before tooling.
 
-## 7. Acquisitions: due diligence as validation
+## 7. Decision gates and kill criteria
 
-When buying a business, the riskiest assumptions are about the past and the transfer: that the earnings are real, that they'll survive the change of owner, and that nothing expensive is hiding (equipment, lease, liabilities). Validate with:
-- Tax returns and bank statements reconciled to the seller's numbers; for cash businesses, independent cross-checks (utility usage, supplier purchases, card-processor data).
-- A quality-of-earnings review by an accountant for larger deals.
-- Equipment inspection and the cost of near-term replacements.
-- The lease: remaining term, renewal options, assignment, and rent increases — negotiated before closing.
-- Conversations with key employees, customers, and suppliers (with the seller's agreement) about continuity.
-- Time spent working in the business before closing, if the seller allows it.
-- Making price or financing conditional on the findings (price reductions, seller financing, earn-outs).
-
-## 8. Decision gates and kill criteria
-
-Before starting, agree on what results would mean **go**, **change course**, or **stop** — and a date to decide. The stage gates in `stage-evaluation.md` section 7 define what each decision requires at the planning, MVP, and growth stages. Typical gates: validated problem → validated willingness to pay → validated channel → first paying cohort retained → scale. At each gate the investment can grow; skipping gates is how people spend their savings proving something they could have learned for a few hundred dollars.
+Before starting, agree on what results would mean **go**, **change course**, or **stop** — and a date to decide. The stage gate in each stage file (`stage-planning.md`, `stage-mvp.md`, `stage-established.md`) defines what each decision requires. Acquisition due diligence is in `business-models/buying-a-business.md`. Typical gates: validated problem → validated willingness to pay → validated channel → first paying cohort retained → scale. At each gate the investment can grow; skipping gates is how people spend their savings proving something they could have learned for a few hundred dollars.

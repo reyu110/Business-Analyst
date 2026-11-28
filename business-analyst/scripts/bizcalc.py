@@ -247,8 +247,8 @@ def unit_flags(m, mode, label):
                          f"assumption to test.")
         if m["beyond_horizon"] is not None and m["beyond_horizon"] > 0.10:
             flags.append(f"{label}: LTV counts only the first {m['horizon']} months "
-                         f"(uncapped it would be {money(m['ltv_uncapped'])}). Treat long lifetimes "
-                         f"skeptically until real retention data exists.")
+                         f"(uncapped it would be {money(m['ltv_uncapped'])}). The cap keeps it conservative; "
+                         f"lifetimes longer than your retention history are extrapolations.")
     if mode == "subscription" and m["hold_net"] is not None and m["hold_net"] <= 0:
         flags.append(f"{label}: replacing churned customers ({pct(m['churn'])} x {money(m['cac'])} CAC "
                      f"= {money(m['churn'] * m['cac'])} per customer per month) costs at least as much "
@@ -861,16 +861,24 @@ def cmd_cohort(a):
     if periods < 3:
         lines.append(f"Too early to judge: only {periods} {unit}(s) of data. Retention needs at least "
                      f"2-3 usage cycles before you can tell whether it flattens.")
-    elif last <= 0.10 and last <= first / 2:
-        adverb = {"day": "daily", "week": "weekly", "month": "monthly"}[unit]
-        lines.append(f"Flattening: the {adverb} loss has fallen to {pct(last, 0)}, which suggests a core "
-                     f"of users who keep getting value. This is the strongest early product-market-fit signal.")
-    elif all(losses[i] >= losses[i + 1] for i in range(len(losses) - 1)):
-        lines.append(f"Decay is slowing but has not flattened: {pct(last, 0)} of remaining users still "
-                     f"leave each {unit}. Watch the next 2-3 {unit}s before calling product-market fit.")
     else:
-        lines.append("No consistent sign of flattening: losses are not steadily shrinking.")
-    per_month = {"day": 30.4, "week": 4.35, "month": 1}[unit]
+        eq = {"day": 30.4, "week": 4.35, "month": 1, "quarter": 1 / 3}[unit]
+        monthly_loss = [1 - (1 - x) ** eq for x in losses]  # comparable across period lengths
+        adverb = {"day": "daily", "week": "weekly", "month": "monthly", "quarter": "quarterly"}[unit]
+        if max(monthly_loss) <= 0.10:
+            lines.append(f"Already flat: no more than {pct(max(monthly_loss))} of remaining users leave in any month "
+                         f"(monthly equivalent). A stable core from the start is the strongest retention signal; small "
+                         f"ups and downs between {unit}s are noise.")
+        elif monthly_loss[-1] <= 0.10 and last <= first / 2:
+            lines.append(f"Flattening: the {adverb} loss has fallen to {pct(last, 0)} (about {pct(monthly_loss[-1], 0)} a "
+                         f"month), which suggests a core of users who keep getting value. This is the strongest early "
+                         f"product-market-fit signal.")
+        elif all(losses[i] >= losses[i + 1] for i in range(len(losses) - 1)):
+            lines.append(f"Decay is slowing but has not flattened: {pct(last, 0)} of remaining users still "
+                         f"leave each {unit}. Watch the next 2-3 {unit}s before calling product-market fit.")
+        else:
+            lines.append("No consistent sign of flattening: losses are not steadily shrinking.")
+    per_month = {"day": 30.4, "week": 4.35, "month": 1, "quarter": 1 / 3}[unit]
     monthly = 1 - (1 - last) ** per_month
     lines.append(f"Implied ongoing churn: about {pct(monthly)} a month (from the latest {unit}). "
                  f"Use it with `unit --monthly-churn` instead of an assumed figure.")
@@ -1006,7 +1014,7 @@ def build_parser():
     co = add("cohort", "Cohort retention table, flattening check, and implied ongoing churn.", cmd_cohort)
     co.add_argument("--cohort", type=parse_cohort, action="append", default=[],
                     help="'label=start,later1,later2,...' active users per period since start; repeat")
-    co.add_argument("--period", choices=["day", "week", "month"], default="month")
+    co.add_argument("--period", choices=["day", "week", "month", "quarter"], default="month")
     co.add_argument("--percent", action="store_true",
                     help="values are retention percentages (start at 100) rather than counts")
     return p

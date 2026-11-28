@@ -5,29 +5,9 @@ The standard output of this skill is a complete analyst report in the structure 
 **Ground rules**
 - **Every section appears in every report.** When information is missing, keep the section: say what's missing, state the assumption you used, and add the gap to section 16. A thin section with honest assumptions is more useful than a missing one.
 - **Detailed is not padded.** Make each point once, in the section where it belongs, and refer back rather than repeating. Depth comes from specifics — names, numbers, mechanisms, sources — not from length.
-- **Stage-aware.** Sections 6, 7, 11, and 14 change with the stage (planning, MVP, or growth); the variants are noted below. See `stage-evaluation.md`.
+- **Stage-aware.** Sections 6, 7, 11, and 14 change with the stage (planning, MVP, or growth); the variants are noted below. See your stage file.
 - **Numbers in tables.** Label every input as *provided*, *researched* (with a source), or *estimated*.
 - **Length follows the material.** Typically 3,000–6,000 words. A one-line idea produces a shorter, assumption-heavy report; a full plan or an MVP with data produces a longer one.
-
-## Contents
-- Header
-- 1. Executive summary
-- 2. Business overview and stage
-- 3. Problem and customer analysis
-- 4. Market analysis
-- 5. Competitive analysis
-- 6. Product and MVP assessment
-- 7. Traction and validation evidence
-- 8. Business model and unit economics
-- 9. Go-to-market assessment
-- 10. Operations, team, and execution
-- 11. Financial analysis
-- 12. Risk assessment
-- 13. SWOT and scorecard
-- 14. Recommendations and stage-gate decision
-- 15. Validation plan and milestones
-- 16. Open questions and data requests
-- Appendix: assumptions register, calculations, sources, methodology
 
 ---
 
@@ -73,7 +53,7 @@ Many readers stop here, so it must stand on its own.
 - **Market size:** a bottom-up TAM / SAM / SOM table, with every factor sourced, plus a top-down cross-check. Explain what the obtainable share is constrained by (acquisition capacity, physical capacity, competition).
 - **Trends and timing:** growth, drivers, and the "why now" (or why not now).
 - **Market structure:** a brief read on the forces that shape profits here — buyer power, supplier power, substitutes, new entrants, rivalry — covering only the forces that matter for this business.
-- **Venture lens only:** the "five ways to $100M" check from `business-models.md`.
+- **Venture lens only:** the "five ways to $100M" check in `business-models/venture-scale-check.md`.
 
 ## 5. Competitive analysis
 
@@ -140,7 +120,7 @@ Many readers stop here, so it must stand on its own.
 ## 13. SWOT and scorecard
 
 - **SWOT:** a 2×2 table (strengths and weaknesses internal; opportunities and threats external), each item specific.
-- **Scorecard:** the nine core dimensions plus the stage dimension (`stage-evaluation.md` section 6), each with a 1–5 score and a one-line reason. Then one or two lines on which weakest links drive the verdict. Never average the scores into an overall number.
+- **Scorecard:** the nine core dimensions plus the stage dimension from your stage file, each with a 1–5 score and a one-line reason. Then one or two lines on which weakest links drive the verdict. Never average the scores into an overall number.
 
 ## 14. Recommendations and stage-gate decision
 
@@ -167,7 +147,7 @@ Many readers stop here, so it must stand on its own.
 
 ## Appendix
 
-- **A. Assumptions register:** every input — value, source (provided / researched / estimated), confidence. At the planning stage, this is the full assumption register from `stage-evaluation.md`.
+- **A. Assumptions register:** every input — value, source (provided / researched / estimated), confidence. At the planning stage, this is the full assumption register from `stage-planning.md`.
 - **B. Calculations:** the `bizcalc.py` tables or formulas used, so anyone can check or rerun them.
 - **C. Sources:** links for every researched fact.
 - **D. Methodology:** a short paragraph on how the evaluation works — stage-appropriate evidence, 1–5 scoring anchors, deal-breakers before averages, and confidence based on evidence quality.

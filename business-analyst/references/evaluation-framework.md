@@ -2,13 +2,6 @@
 
 How to score a business idea or plan, dimension by dimension, and turn the scores into a verdict.
 
-## Contents
-1. How to score
-2. The evidence ladder
-3. The nine dimensions (key questions, scoring anchors, traps)
-4. From scores to verdict
-5. Confidence levels
-
 ---
 
 ## 1. How to score
@@ -26,7 +19,7 @@ Each dimension gets a score from 1 to 5:
 Scoring rules that keep the scorecard honest:
 
 - **Score what is true now, not what could be true if everything goes right.** Potential belongs in the recommendations. A brilliant-sounding idea with no evidence of demand is a 3 on demand, not a 5.
-- **Score against the evidence the stage can have.** Before launch, judge plausibility, the quality of the reasoning, and the discovery work done; don't penalize the absence of traction a plan can't have yet. After an MVP launches, judge the observed data, read carefully (sample sizes, cohort age, friendly or discounted customers). `stage-evaluation.md` sections 5–6 show what each dimension is scored on at each stage and define the tenth, stage-specific dimension (*Plan quality & validation readiness*, *Traction & product-market fit*, or *Track record & quality of earnings*).
+- **Score against the evidence the stage can have.** Before launch, judge plausibility, the quality of the reasoning, and the discovery work done; don't penalize the absence of traction a plan can't have yet. After an MVP launches, judge the observed data, read carefully (sample sizes, cohort age, friendly or discounted customers). Your stage file (`stage-planning.md`, `stage-mvp.md`, or `stage-established.md`) shows what each dimension is scored on at that stage and defines the tenth, stage-specific dimension (*Plan quality & validation readiness*, *Traction & product-market fit*, or *Track record & quality of earnings*).
 - **A 5 needs evidence beyond the founder's belief.** Evidence can come from the person's own traction (sales, pre-orders, retention) or from the market (competitors with real revenue prove a category's demand exists — though not that customers will choose *this* business).
 - **Missing information is not bad information.** If you know nothing about the founder's background, score Founder fit a 3, say it's unknown, and ask. Don't penalize what wasn't said as if it were a weakness.
 - **Every score needs a "why" that names the specific evidence, assumption, or number behind it.** "Strong market" is not a why. "~9,000 independent clinics in the three target states × ~$2,400/yr ≈ $22M serviceable market (clinic count from the state licensing registry)" is — a hypothetical example, but the shape is what matters: a count, a price, a source, a result.
@@ -59,7 +52,7 @@ The dimensions answer three questions:
 - **Viability** — can it make enough money? (3, 5, 8)
 - **Feasibility** — can *this* founder build, sell, and defend it? (4, 6, 7, 9)
 
-The anchors below describe the general case. A tenth, stage-specific dimension, and notes on how each dimension's evidence changes between planning, MVP, and established businesses, are in `stage-evaluation.md` sections 5–6.
+The anchors below describe the general case. A tenth, stage-specific dimension, and how each dimension's evidence changes at that stage, are in each stage file.
 
 ### 1. Problem & demand
 *Is there a specific customer with a painful, frequent, or expensive problem — and evidence they will pay to solve it?*
@@ -100,7 +93,7 @@ Key questions:
 - Bottom-up: how many target customers can realistically be reached × what each spends per year? (See `financial-analysis.md`.)
 - Is the market growing, flat, or shrinking?
 - For a local business: does the trade area hold enough demand at a realistic share, given competitors?
-- For a venture-scale business: is there a plausible path to $100M+ in annual revenue? (Use the "five ways to $100M" check in `business-models.md`.)
+- For a venture-scale business: is there a plausible path to $100M+ in annual revenue? (Use `business-models/venture-scale-check.md`.)
 - Why now? What changed — technology, cost, regulation, behavior — that makes this newly possible or newly needed? Too early (the market isn't ready) is as deadly as too late (crowded and commoditized).
 
 | 5 | 3 | 1 |
@@ -218,7 +211,7 @@ Do not average the scores. Businesses fail at their weakest critical link, so a 
 4. **Fixable issues.** Decent evidence with specific, fixable problems (pricing, channel, cost structure, scope, target customer, activation, deal terms) → **Pursue with changes**.
 5. **Pursue** only when the evidence fits the stage: at planning, demand evidenced at rung 5 or above (pre-orders, deposits, signed letters of intent) and credible unit economics; at MVP, clean data showing retention flattening in a clear segment, adequate product-market-fit evidence, full-price customers, and a repeatable channel; for an established business, verified financials. Remaining risks should be ordinary execution risks.
 6. **Fit to the person.** An otherwise sound idea that requires capital, skills, time, or risk this person can't bear may be **Pursue with changes** (start smaller, partner, de-risk) or **Rethink** *for them*. Say so explicitly.
-7. **Translate the verdict into the stage-gate decision** — build, scale, iterate, pivot, stop, buy, renegotiate, or walk away — using `stage-evaluation.md` section 7, and state its conditions.
+7. **Translate the verdict into the stage-gate decision** — build, scale, iterate, pivot, stop, buy, renegotiate, or walk away — using the stage gate in your stage file, and state its conditions.
 
 ## 5. Confidence levels
 

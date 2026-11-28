@@ -43,19 +43,13 @@ Read everything provided — the whole plan, deck, spreadsheet, or metrics expor
 | Corporate initiative | Strategic fit and return on investment | ROI/NPV, cannibalization, capabilities |
 | Nonprofit or social enterprise | Sustainable funding for measurable impact | Cost per outcome, durability of funding |
 
-- **The stage** — it changes what counts as evidence, how each dimension is scored, and which decision the report must answer:
+- **The stage:** planning (nothing in real customers' hands yet), MVP (a minimum version live with real users and early data), or growth / established (repeatable sales, or a business for sale). It changes what counts as evidence, how each dimension is scored, and which decision the report answers: build the MVP? scale, iterate, pivot, or stop? invest more, or buy?
 
-| Stage | Signals | Decision the report answers |
-|---|---|---|
-| Planning (idea, business plan, pre-launch) | Nothing in real customers' hands yet; maybe a plan, prototype, waitlist, or interviews | Build the MVP — yes, not yet, or no? What must be proven first? |
-| MVP (early traction) | A minimum version is live with real users or customers, with early usage or sales data | Scale, iterate, pivot, or stop? Ready to raise? |
-| Growth / established | Repeatable sales and revenue history, or an existing business for sale | Invest more? Buy, renegotiate, or walk away? |
-
-Read `references/stage-evaluation.md` for every evaluation: it defines the stages and explains how to evaluate each one — the assumption register and plan-quality checklist for planning, how to read early data accurately for MVPs, and the stage gates. State the stage and lens in the report. If you can't tell whether real users exist, assume planning, say so, and ask.
+Read `references/stage-evaluation.md` to confirm the stage, then that stage's own file (`references/stage-planning.md`, `references/stage-mvp.md`, or `references/stage-established.md`). It explains how to evaluate that stage — the assumption register and plan-quality checklist before launch, how to read early data accurately for MVPs — plus how each dimension is scored there and the stage gate. State the stage and lens in the report. If you can't tell whether real users exist, assume planning, say so, and ask.
 
 **Don't stall on missing information.** Proceed with explicit, reasonable assumptions, and put the gaps in the report's open-questions and data-request section. Ask before evaluating only when you genuinely can't proceed — the plan wasn't attached, or the idea is too vague to identify a customer and a product. For an MVP with no metrics shared, evaluate the concept and the MVP design, mark the traction analysis provisional, lower the confidence, and request the specific data you need.
 
-**Read before writing:** `references/stage-evaluation.md`, `references/evaluation-framework.md`, `references/report-template.md`, the matching sections of `references/business-models.md`, and `references/financial-analysis.md`. Use `references/red-flags.md` at step 6 and `references/validation-playbook.md` at step 8.
+**Read before writing, but only what this evaluation needs:** `references/stage-evaluation.md` and your stage's file; `references/evaluation-framework.md`; `references/report-template.md`; the index `references/business-models.md` and the one or two playbooks it points you to; and `references/financial-analysis.md`. Use `references/red-flags.md` at step 6 and `references/validation-playbook.md` at step 8. Skip stage files and playbooks that don't apply: they add length, not accuracy.
 
 ### 2. Steelman it
 
@@ -75,13 +69,13 @@ Cite sources inline. Search for the market, not the plan: keep the person's conf
 
 ### 4. Evaluate the fundamentals
 
-Score ten dimensions from 1 to 5: the nine core dimensions in `references/evaluation-framework.md` plus the stage dimension (*Plan quality & validation readiness* for planning, *Traction & product-market fit* for MVPs, *Track record & quality of earnings* for established businesses). Use the stage-specific scoring guidance in `references/stage-evaluation.md` sections 5–6. The core dimensions group into three questions:
+Score ten dimensions from 1 to 5: the nine core dimensions in `references/evaluation-framework.md` plus the stage dimension (*Plan quality & validation readiness* for planning, *Traction & product-market fit* for MVPs, *Track record & quality of earnings* for established businesses). Use the scoring guidance in your stage file. The core dimensions group into three questions:
 
 - **Desirability** — do customers badly want this? (Problem & demand; Solution & value proposition)
 - **Viability** — can it make enough money? (Market size & timing; Business model & unit economics; Financial viability)
 - **Feasibility** — can *this* founder build, sell, and defend it? (Competition & defensibility; Go-to-market & distribution; Founder fit & execution; Risk & regulation)
 
-Also read the matching section of `references/business-models.md` (SaaS, consumer apps, AI products, marketplaces, e-commerce, restaurants and food, retail, local services, agencies, hardware, creators, side hustles, franchises, acquisitions, regulated sectors, and more) for the metrics that matter, rough benchmarks, and what usually kills that kind of business.
+Also read the matching playbook. `references/business-models.md` is a short index that points to one file per business type (SaaS, consumer apps, AI products, marketplaces, e-commerce, restaurants and food, retail, local services, agencies, hardware, creators, side hustles, franchises, acquisitions, regulated sectors, and more), each covering the metrics that matter, rough benchmarks, and what usually kills that kind of business.
 
 ### 5. Run the numbers
 
@@ -95,7 +89,7 @@ Read `references/financial-analysis.md` for methods. Every report needs:
 
 At the MVP stage, replace assumptions with observed data wherever it exists: build the cohort retention table, the conversion funnel, and ranges around small-sample rates such as product-market-fit surveys and pilot conversions; then rerun the unit economics on the actuals and compare them with the original plan.
 
-If you can run Python, use `scripts/bizcalc.py` for this math — `unit`, `breakeven`, `funnel`, `growth`, `ramp`, `loan`, `invest`, and for early data `rate`, `conversion`, and `cohort`. It prevents arithmetic slips and prints Markdown tables you can paste into the report. Run `python scripts/bizcalc.py <command> --help`, or see the command reference at the end of `references/financial-analysis.md`. Otherwise compute by hand and show the formula.
+If you can run Python, use `scripts/bizcalc.py` for this math — `unit`, `breakeven`, `funnel`, `growth`, `ramp`, `loan`, `invest`, and for early data `rate`, `conversion`, and `cohort`. It prevents arithmetic slips and prints Markdown tables you can paste into the report. Run `python scripts/bizcalc.py <command> --help`, or see `references/bizcalc-reference.md`. Otherwise compute by hand and show the formula.
 
 When the person supplied projections, check them with the sanity-check list in `references/financial-analysis.md`.
 
@@ -109,15 +103,15 @@ When the person supplied projections, check them with the sanity-check list in `
 
 Pick one verdict using the decision rules in `references/evaluation-framework.md`: deal-breakers first, then the overall pattern. Never average the scores — a 5 on market size can't offset a 1 on unit economics.
 
-| Verdict | General meaning | Planning stage | MVP stage | Established / acquisition |
-|---|---|---|---|---|
-| 🟢 **Pursue** | Sound fundamentals backed by real evidence | Build the MVP | Scale | Invest to grow / Buy |
-| 🟡 **Pursue with changes** | Real opportunity; specific fixable issues | Build after fixing specific plan issues | Iterate before spending on growth | Fix first / Buy at different terms |
-| 🟠 **Validate before investing** | Plausible; hinges on untested assumptions | Not yet — run the validation tests | Keep testing; data too thin to decide | Diligence first |
-| 🔴 **Rethink / pivot** | Doesn't work as described; a nearby version might | Rework the concept | Pivot (name the type) | Only on very different terms |
-| ⛔ **Don't pursue** | Deal-breaker with no realistic fix | Don't build | Stop | Walk away |
+| Verdict | Meaning |
+|---|---|
+| 🟢 **Pursue** | Sound fundamentals backed by real evidence |
+| 🟡 **Pursue with changes** | Real opportunity; specific fixable issues |
+| 🟠 **Validate before investing** | Plausible, but hinges on untested assumptions |
+| 🔴 **Rethink / pivot** | Doesn't work as described; a nearby version might |
+| ⛔ **Don't pursue** | Deal-breaker with no realistic fix |
 
-The full criteria for each cell are in `references/stage-evaluation.md` section 7. Pair the verdict with a **confidence level** — High, Medium, or Low — and say what would raise it. For acquisitions and franchises, tie the decision to price and terms: state the price, lease, financing, or other conditions under which the deal works, and when to walk away.
+Translate the verdict into the decision your stage asks (build, scale, iterate, pivot, stop, buy, renegotiate, walk away) using your stage file's stage gate, which lists the criteria for each. Pair the verdict with a **confidence level** — High, Medium, or Low — and say what would raise it. For acquisitions and franchises, tie the decision to price and terms: state the price, lease, financing, or other conditions under which the deal works, and when to walk away.
 
 ### 8. Make it actionable
 
@@ -126,32 +120,20 @@ The report only matters if it changes what the person does next:
 - **Validation plan:** the riskiest assumptions, ranked, each with a cheap test, a success threshold set *in advance*, cost, and time (see `references/validation-playbook.md`).
 - **Milestones to the next stage:** the evidence that would justify the next investment, a 30/60/90-day plan, and kill criteria.
 
+### 9. Check before you deliver
+
+Small slips — a figure stated two ways, a summary number that no longer matches its table, a verdict that contradicts the scorecard — are easy to miss while writing and obvious to the reader. They also cost credibility the rest of the analysis earned. Before delivering:
+
+- **Re-derive every executive-summary number** from the section that computes it. They must match, including units and periods (monthly vs. annual, per customer vs. total).
+- **Re-check the decisive arithmetic**, ideally by rerunning the `bizcalc.py` commands with the final inputs.
+- **Scan for contradictions:** the same quantity (runway, MRR, market size, break-even) stated differently in two places.
+- **Confirm completeness:** every template section present, every input labeled provided, researched, or estimated, and every researched fact sourced.
+- **Confirm the logic:** the verdict follows the decision rules (deal-breakers first, then the weakest critical links and the evidence check), and the stage-gate decision, recommendations, and validation plan all say the same thing.
+- **When the report is saved as a file,** run `python scripts/report_check.py <report.md>`. It flags missing sections, a missing verdict or confidence level, scorecard problems, verdicts that contradict the scores, leftover placeholders, and summary figures that appear nowhere else in the report. Fix every FAIL and review every WARN.
+
 ## The report
 
-Unless the person explicitly asks for something shorter, deliver the complete analyst report in your response, following `references/report-template.md`:
-
-```markdown
-# [Business name]: Business Analysis Report
-Stage · Lens · Date · Based on
-
-1. Executive summary — verdict, confidence, stage-gate decision, bottom line, key numbers, what has to be true, top strengths and risks
-2. Business overview and stage
-3. Problem and customer analysis
-4. Market analysis
-5. Competitive analysis
-6. Product and MVP assessment
-7. Traction and validation evidence
-8. Business model and unit economics
-9. Go-to-market assessment
-10. Operations, team, and execution
-11. Financial analysis — projections review, break-even, capital and runway, scenarios, returns, funding fit
-12. Risk assessment — risk matrix, pre-mortem, regulatory checklist
-13. SWOT and scorecard
-14. Recommendations and stage-gate decision
-15. Validation plan and milestones
-16. Open questions and data requests
-Appendix — assumptions register, calculations, sources, methodology
-```
+Unless the person explicitly asks for something shorter, deliver the complete analyst report in your response, following `references/report-template.md`: a header (stage, lens, date, what it's based on), then 16 sections — executive summary (verdict, confidence, stage-gate decision, bottom line, key numbers, what has to be true), business overview and stage, problem and customer, market, competition, product and MVP, traction and validation evidence, business model and unit economics, go-to-market, operations and team, financial analysis, risk assessment, SWOT and scorecard, recommendations and stage-gate decision, validation plan and milestones, open questions and data requests — and an appendix (assumptions register, calculations, sources, methodology).
 
 How to write it:
 - **Every section, every time.** If information is missing, keep the section, say what's missing, state your assumption, and add the gap to section 16.

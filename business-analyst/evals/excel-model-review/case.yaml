@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: excel-model-review
+expected_outcome: |
+  A complete report built from the attached spreadsheet that audits the model itself: the 8%
+  monthly churn assumption is never applied (subscribers only accumulate); new-subscriber numbers are
+  typed and ignore the 10% growth assumption; COGS uses 20% instead of the assumed 35%; the Year 1
+  total sums 11 of 12 months; Year 2 revenue and profit are typed plugs; marketing stays at $3,000 a
+  month while acquisition multiplies; the founder takes $0. It recomputes Year 1 with the errors fixed
+  (revenue roughly $275-300k rather than $650k) and addresses the $100k loan (debt coverage,
+  guarantee).
+context:
+  scaffold_script: place-files.sh

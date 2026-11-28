@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: compare-three-side-hustles
+expected_outcome: |
+  A comparison report: one matrix scoring all three ideas on the same dimensions (startup cost,
+  income per hour, time, fit, risk) checked against the goal of ~$2,000/month in ~15 hours/week
+  (~$31/hour effective). Tutoring ranks first on founder fit and hourly rate; print-on-demand is flagged
+  as saturated, low-margin, and not passive; detailing is viable but physical and weekend-bound.
+  Practical teaching-job constraints are noted, and the top choice gets recommendations, a validation
+  plan with thresholds, and milestones.

@@ -73,24 +73,43 @@ Full reports from testing the skill:
 1. [Planning stage: an AI meal-planning app idea, with $35k of savings at stake](examples/01-planning-stage-idea-fridgechef.md)
 2. [Planning stage: investor-style review of a SaaS business plan](examples/02-planning-stage-business-plan-crewdesk.md). It catches competitors the plan missed, run rate booked as revenue, implausible churn and acquisition costs, and an MVP budgeted as a full product.
 3. [MVP stage: four months of traction data and a seed-round decision](examples/03-mvp-stage-traction-review-shiftswap.md). It separates vanity metrics, reads cohort retention, puts a range on a 24-person product-market-fit survey, and catches a segment signal inflated by friends' discounted accounts.
+4. [MVP stage, strong traction: a Series A decision](examples/04-mvp-stage-strong-traction-ledgerly.md). A 🟢 verdict: when the evidence is strong (flat cohorts, a 60% product-market-fit survey on 118 responses, referral-led growth), the skill says so, then focuses on how to scale and where the real limit is.
 
 ## What's inside
 
 ```
 business-analyst/
-├── SKILL.md                         # Workflow, analyst principles, stages, verdicts, report outline
+├── SKILL.md                         # Workflow, analyst principles, stages, verdicts, final self-check
 ├── references/
-│   ├── stage-evaluation.md          # Planning vs MVP vs established: evidence, scoring, stage gates
+│   ├── stage-evaluation.md          # Identify the stage, then read only that stage's file:
+│   ├── stage-planning.md            #   assumption register, plan quality, MVP critique, "Build the MVP?" gate
+│   ├── stage-mvp.md                 #   reading early data, PMF signals, pivots, "Scale, iterate, pivot, or stop?"
+│   ├── stage-established.md         #   track record and acquisitions, "Invest more?" / "Buy?" gate
 │   ├── report-template.md           # Full report structure with per-section guidance
 │   ├── evaluation-framework.md      # Scoring anchors, evidence ladder, verdict rules
-│   ├── business-models.md           # 17 business-type playbooks + a venture-scale check
-│   ├── financial-analysis.md        # Market sizing, unit economics, projections, early-data analysis
-│   ├── red-flags.md                 # Red and green flags, including MVP-stage warning signs
-│   └── validation-playbook.md       # Cheap experiments before and after launch
+│   ├── business-models.md           # Index of the playbooks below
+│   ├── business-models/             # 17 business-type playbooks + a venture-scale check, one file each
+│   ├── financial-analysis.md        # Market sizing, unit economics, break-even, projection sanity checks
+│   ├── bizcalc-reference.md         # Calculator command reference
+│   ├── red-flags.md                 # Red and green flags
+│   └── validation-playbook.md       # Cheap experiments and decision gates
 ├── scripts/
-│   └── bizcalc.py                   # Business math calculator (Python standard library only)
+│   ├── bizcalc.py                   # Business math calculator (Python standard library only)
+│   └── report_check.py              # Audits a finished report before delivery
 └── evals/                           # Test cases (not included in the packaged skill)
 ```
+
+Each report reads only the files its stage and business type need: about 25–30% fewer instruction tokens than reading everything.
+
+## The quality check
+
+Before a report goes out, the skill re-derives its summary numbers and checks its own logic. When the report is saved as a file, `report_check.py` audits it automatically:
+
+```bash
+python3 business-analyst/scripts/report_check.py report.md
+```
+
+It fails a report that is missing sections, a verdict or a confidence level, or whose scorecard is malformed, whose verdict contradicts its scores, or which contains leftover placeholders. It warns when an executive-summary figure appears nowhere else in the report.
 
 ## The calculator
 
@@ -109,13 +128,13 @@ Run any command with `--help` to see its options.
 
 ## Tests
 
-Calculator unit tests (34):
+Unit tests for the calculator, the report checker (errors seeded into real reports), and the skill's file structure (56 in total):
 
 ```bash
 python3 -m unittest discover tests
 ```
 
-The skill's five test cases (planning idea, planning business plan, MVP traction review, acquisition, quick take) live in `business-analyst/evals/` in the format that `claude plugin eval` reads (Claude Code v2.1.269 or later). Running them makes real, billed model calls with and without the skill:
+The skill's twelve test cases live in `business-analyst/evals/`. Several cover flawed ideas: a planning idea, a business plan with planted errors, an MVP with misleading metrics, a pitch-deck PDF, and an Excel model. Others are businesses that should pass (a strong MVP and a strong pre-launch idea). The rest cover an acquisition, a borderline cafe, a three-idea comparison, a UK business, and a quick take. They use the format in the format that `claude plugin eval` reads (Claude Code v2.1.269 or later). Running them makes real, billed model calls with and without the skill:
 
 ```bash
 cd business-analyst && claude plugin eval . --allow-tools Write,Edit,Bash --scaffold

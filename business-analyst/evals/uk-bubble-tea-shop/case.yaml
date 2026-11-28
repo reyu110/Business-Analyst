@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: uk-bubble-tea-shop
+expected_outcome: |
+  A complete planning-stage report localized to the UK: money in pounds; UK specifics such as VAT
+  registration and VAT on drinks, business rates and small business rate relief, the government-backed
+  Start Up Loans scheme, registering the food business with the council and food hygiene ratings, and
+  the National Living Wage; no US-only mechanisms. Break-even orders per day versus the 180 assumption,
+  with term-time seasonality near the university, and the funding gap (fit-out plus working capital and
+  reserve versus £40,000 plus a Start Up Loan).
